@@ -51,7 +51,7 @@ public class DemoRestclientSpringbootApplication {
 
     @Bean
     RestClient crudClient() {
-        return RestClient.create("https://crudcrud.com/api/5ef3799121da4033ac52fae5e8cb8955");
+        return RestClient.create("https://crudcrud.com/api/1ac3c1a6b5a141b5b04c3a924971c8d2");
     }
 }
 
@@ -90,7 +90,7 @@ class CrudService {
     }
 
     public User getUser(String id) {
-        return restClient.get().uri("/cats/{id}").retrieve().body(User.class);
+        return restClient.get().uri("/users/{id}", id).retrieve().body(User.class);
     }
 
 	public void updateUser(String id, User user){
@@ -98,11 +98,11 @@ class CrudService {
 	}
 
 	public void deleteUser(String id){
-		restClient.put().uri("/users/{id}", id).retrieve().toBodilessEntity();
+		restClient.delete().uri("/users/{id}", id).retrieve().toBodilessEntity();
 	}
 
 	public List<User> listUsers(){
-		return restClient.get().uri("/users/{id}").retrieve().body(new ParameterizedTypeReference<>(){});
+		return restClient.get().uri("/users").retrieve().body(new ParameterizedTypeReference<List<User>>(){});
 	}
 
 }
